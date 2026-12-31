@@ -1,3 +1,5 @@
+import { useTranslations } from "next-intl";
+
 export type TocEntry = { title: string; url: string; items: TocEntry[] };
 
 function TocItems({ items, nested }: { items: TocEntry[]; nested?: boolean }) {
@@ -19,6 +21,7 @@ function TocItems({ items, nested }: { items: TocEntry[]; nested?: boolean }) {
 }
 
 export function TableOfContents({ toc }: { toc: TocEntry[] }) {
+  const t = useTranslations("blog");
   if (!toc?.length) return null;
   return (
     <details
@@ -26,7 +29,7 @@ export function TableOfContents({ toc }: { toc: TocEntry[] }) {
       className="animate group mb-12 rounded-[2px] border border-ink-950/22 dark:border-ink-50/18"
     >
       <summary className="cursor-pointer rounded-t-lg px-3 py-1.5 font-medium transition-colors group-open:bg-black/5 hover:bg-black/5 dark:group-open:bg-white/5 hover:dark:bg-white/5">
-        Table of Contents
+        {t("tableOfContents")}
       </summary>
       <nav>
         <TocItems items={toc} />

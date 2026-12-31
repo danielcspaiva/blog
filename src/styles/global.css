@@ -52,11 +52,13 @@
   --color-yellow-400: #b89a5c;
   --color-yellow-600: #9c7f3f;
   --color-yellow-800: #7a6435;
+  --color-red-100: #f0dcd6;
   --color-red-200: #d9a89f;
   --color-red-300: #c9958c;
   --color-red-400: #b87a70;
   --color-red-600: #9c5347;
   --color-red-800: #6e3a32;
+  --color-green-100: #e0e8dc;
   --color-green-200: #b3c6ac;
   --color-green-300: #93ab89;
   --color-green-600: #5f7a54;
@@ -163,9 +165,9 @@
    Target `article` too: the homepage bio gets prose via `@apply prose` on the
    <article> element, so it has no literal `.prose` class for `.prose p` to hit. */
 @layer utilities {
-  .prose p,
+  .prose p:where(:not(.text-center)),
   .prose li,
-  article p,
+  article p:where(:not(.text-center)),
   article li {
     text-align: justify;
     text-justify: inter-word;
@@ -485,6 +487,11 @@ pre {
     --slider-knowledge: var(--color-yellow-600);
     --slider-context: var(--color-red-600);
     --slider-tools: var(--color-green-600);
+    /* Radar series: ink for humans, blue for AI (yellow/red/green already
+       mean Knowledge/Context/Tools) */
+    --radar-expert: var(--color-ink-800);
+    --radar-average: #8a8375;
+    --radar-ai: #2f6ea3;
   }
   .dark {
     --neutral-track: rgba(246, 244, 239, 0.22);
@@ -497,6 +504,9 @@ pre {
     --slider-knowledge: var(--color-yellow-300);
     --slider-context: var(--color-red-400);
     --slider-tools: var(--color-green-300);
+    --radar-expert: var(--color-ink-100);
+    --radar-average: var(--color-ink-500);
+    --radar-ai: #6fa3cf;
   }
 
   input.slider[type='range'] {

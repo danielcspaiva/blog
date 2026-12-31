@@ -4,7 +4,7 @@ type CalloutType = "default" | "info" | "warning" | "error" | "success";
 
 const typeClasses: Record<CalloutType, string> = {
   default:
-    "border-cyan-800 bg-ink-100 text-ink-950 dark:border-cyan-200/20 dark:bg-cyan-950/20 dark:text-cyan-200",
+    "border-ink-400 bg-ink-100 text-ink-950 dark:border-ink-50/20 dark:bg-ink-50/5 dark:text-ink-100",
   info: "border-blue-800 bg-blue-100 text-blue-950 dark:border-blue-200/20 dark:bg-blue-950/20 dark:text-blue-200",
   warning:
     "border-yellow-800 bg-yellow-100 text-yellow-950 dark:border-yellow-200/20 dark:bg-yellow-950/20 dark:text-yellow-200",

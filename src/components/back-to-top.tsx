@@ -1,6 +1,10 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 export function BackToTop() {
+  const t = useTranslations("footer");
+
   return (
     <button
       id="back-to-top"
@@ -24,7 +28,7 @@ export function BackToTop() {
           className="translate-x-1 transition-transform duration-300 ease-in-out group-hover:translate-x-0 group-focus-visible:translate-x-0"
         />
       </svg>
-      <div className="text-sm">Back to top</div>
+      <div className="text-sm">{t("backToTop")}</div>
     </button>
   );
 }

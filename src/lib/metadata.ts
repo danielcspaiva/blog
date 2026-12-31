@@ -33,6 +33,7 @@ export function buildMetadata({
         "pt-BR": localizedUrl("pt-br", path),
         "x-default": localizedUrl("en", path),
       },
+      types: { "application/rss+xml": `${BASE_URL}/rss.xml` },
     },
     openGraph: {
       title: fullTitle,

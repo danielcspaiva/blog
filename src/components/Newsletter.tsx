@@ -50,6 +50,7 @@ export function Newsletter({ locale = "en" }: { locale?: string }) {
               name="email"
               id="bd-email"
               placeholder={pageContent.placeholder}
+              aria-label={pageContent.placeholder}
               required
               className="flex-1 rounded-[2px] border border-ink-950/25 bg-transparent px-4 py-2 font-mono text-sm text-ink-900 transition-colors placeholder:text-ink-400 focus:border-ink-950 focus:outline-none dark:border-ink-50/25 dark:text-ink-50 dark:placeholder:text-ink-500 dark:focus:border-ink-50"
             />

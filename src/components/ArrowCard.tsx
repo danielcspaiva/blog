@@ -14,7 +14,7 @@ export function ArrowCard({
       href={href}
       className="eink-card not-prose group flex flex-nowrap px-4 py-3 pr-10"
     >
-      <div className="flex flex-1 flex-col truncate">
+      <div className="flex min-w-0 flex-1 flex-col">
         <div className="font-pixel font-medium tracking-tight text-ink-950 dark:text-ink-50">
           {title}
         </div>

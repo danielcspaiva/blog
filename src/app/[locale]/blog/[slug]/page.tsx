@@ -83,12 +83,12 @@ export default async function BlogPost({
           {post.description}
         </p>
         {post.tags && post.tags.length > 0 ? (
-          <div className="animate flex gap-2 pt-1">
+          <div className="animate flex flex-wrap gap-2 pt-1">
             {post.tags.map((tag) => (
               <IntlLink
                 key={tag}
                 href={`/tags/${tag}`}
-                className="eyebrow rounded-[2px] border border-ink-950/25 px-2 py-1 text-[0.7rem] text-ink-600 transition-colors duration-200 ease-out hover:border-ink-950 hover:text-ink-950 focus-visible:border-ink-950 focus-visible:text-ink-950 dark:border-ink-50/25 dark:text-ink-300 dark:hover:border-ink-50 dark:hover:text-white dark:focus-visible:border-ink-50 dark:focus-visible:text-white"
+                className="eyebrow whitespace-nowrap rounded-[2px] border border-ink-950/25 px-2 py-1 text-[0.7rem] text-ink-600 transition-colors duration-200 ease-out hover:border-ink-950 hover:text-ink-950 focus-visible:border-ink-950 focus-visible:text-ink-950 dark:border-ink-50/25 dark:text-ink-300 dark:hover:border-ink-50 dark:hover:text-white dark:focus-visible:border-ink-50 dark:focus-visible:text-white"
               >
                 {tag}
               </IntlLink>
@@ -97,7 +97,7 @@ export default async function BlogPost({
         ) : null}
       </div>
       {!post.hideTableOfContents && <TableOfContents toc={post.toc} />}
-      <article className="animate prose prose-sm max-w-none dark:prose-invert sm:prose-base">
+      <article className="animate prose prose-sm prose-neutral max-w-none dark:prose-invert sm:prose-base">
         <MDXContent code={post.code} />
         <div className="mt-24">
           <PostNavigation

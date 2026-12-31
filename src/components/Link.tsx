@@ -42,11 +42,13 @@ export function Link({
     );
   }
 
+  const newTab = external && !isSpecial;
+
   return (
     <a
       href={href}
-      target={external ? "_blank" : undefined}
-      rel={external ? "noopener noreferrer" : undefined}
+      target={newTab ? "_blank" : undefined}
+      rel={newTab ? "noopener noreferrer" : undefined}
       className={classes}
       {...rest}
     >

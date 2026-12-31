@@ -43,6 +43,11 @@ export default async function Subscribe({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  // The newsletter form is rendered by the layout below <main>.
-  return <Container>{null}</Container>;
+  const s = strings[locale as "en" | "pt-br"] ?? strings.en;
+  // The visible title and form are the newsletter section in the layout.
+  return (
+    <Container>
+      <h1 className="sr-only">{s.title}</h1>
+    </Container>
+  );
 }

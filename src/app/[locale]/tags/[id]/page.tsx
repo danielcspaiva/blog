@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Container } from "@/components/Container";
@@ -49,8 +50,10 @@ export default async function TagDetail({
   const { locale, id } = await params;
   setRequestLocale(locale);
 
-  const s = strings(id)[locale as "en" | "pt-br"] ?? strings(id).en;
   const posts = getPostsByTag(id, locale);
+  if (posts.length === 0) notFound();
+
+  const s = strings(id)[locale as "en" | "pt-br"] ?? strings(id).en;
 
   return (
     <Container>

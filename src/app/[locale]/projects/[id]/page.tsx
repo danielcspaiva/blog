@@ -13,8 +13,11 @@ import { getLocalizedProject, allProjectSlugs } from "@/lib/content";
 import { buildMetadata } from "@/lib/metadata";
 
 const strings = {
-  en: { backToProjects: "Back to projects" },
-  "pt-br": { backToProjects: "Voltar para projetos" },
+  en: { backToProjects: "Back to projects", minuteRead: "min read" },
+  "pt-br": {
+    backToProjects: "Voltar para projetos",
+    minuteRead: "min de leitura",
+  },
 };
 
 export function generateStaticParams() {
@@ -64,7 +67,9 @@ export default async function ProjectDetail({
         <div className="eyebrow flex items-center gap-2 text-[0.7rem] text-ink-500 dark:text-ink-400">
           <FormattedDate date={project.date} locale={locale} />
           <span className="text-ink-400 dark:text-ink-500">·</span>
-          <span>{project.readingTime}</span>
+          <span>
+            {project.readingTime} {s.minuteRead}
+          </span>
         </div>
         <h1 className="font-pixel text-3xl leading-tight tracking-tight text-ink-950 sm:text-4xl dark:text-ink-50">
           {project.title}
@@ -86,7 +91,7 @@ export default async function ProjectDetail({
         )}
       </div>
       <TableOfContents toc={project.toc} />
-      <article className="animate prose prose-sm max-w-none dark:prose-invert sm:prose-base">
+      <article className="animate prose prose-sm prose-neutral max-w-none dark:prose-invert sm:prose-base">
         <MDXContent code={project.code} />
       </article>
       <CodeCopyButtons />

@@ -16,6 +16,13 @@ export function TwitterEmbed() {
 
   useEffect(() => {
     const id = "twitter-widgets-js";
+    // Match the site theme; must be set before the widget replaces the quote.
+    const theme = document.documentElement.classList.contains("dark")
+      ? "dark"
+      : "light";
+    document
+      .querySelectorAll<HTMLElement>("blockquote.twitter-tweet")
+      .forEach((tweet) => (tweet.dataset.theme = theme));
     const render = () => window.twttr?.widgets?.load?.();
 
     if (document.getElementById(id)) {

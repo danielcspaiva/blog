@@ -41,9 +41,9 @@ export default async function ProjectsIndex({
     <Container>
       <aside>
         <div className="space-y-10">
-          <div className="animate font-pixel text-3xl tracking-tight text-ink-950 sm:text-4xl dark:text-ink-50">
+          <h1 className="animate font-pixel text-3xl tracking-tight text-ink-950 sm:text-4xl dark:text-ink-50">
             {m.TITLE}
-          </div>
+          </h1>
           <ul className="animate not-prose flex flex-col gap-4">
             {projects.map((project) => (
               <li key={project.slug}>

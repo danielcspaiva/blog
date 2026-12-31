@@ -30,6 +30,12 @@ export function CodeCopyButtons() {
       button.type = "button";
       button.className = "copy-code";
       button.innerText = "📋";
+      button.setAttribute(
+        "aria-label",
+        document.documentElement.lang === "pt-br"
+          ? "Copiar código"
+          : "Copy code",
+      );
 
       const onClick = async () => {
         const code = pre.querySelector("code")?.innerText ?? pre.innerText;

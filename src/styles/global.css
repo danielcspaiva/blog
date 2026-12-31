@@ -285,6 +285,9 @@ html.scrolled #back-to-top {
 /* shiki config */
 pre {
   @apply border border-ink-200 py-5 dark:border-ink-700;
+  /* Blocks without a language skip shiki and would get the prose dark fill */
+  background-color: var(--astro-code-background);
+  color: var(--astro-code-foreground);
 }
 
 :root {
@@ -594,4 +597,10 @@ pre {
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Tweets load in a light-scheme document; without this the browser paints an
+   opaque white canvas behind their rounded corners in dark mode. */
+.twitter-tweet iframe {
+  color-scheme: light;
 }

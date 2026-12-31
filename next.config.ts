@@ -13,6 +13,12 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Tag ids are shared across locales so the language switcher works.
+      {
+        source: "/pt-br/tags/carreira",
+        destination: "/pt-br/tags/career",
+        permanent: true,
+      },
       {
         source: "/blog/the-task-solving-equation",
         destination: "/blog/ai-success-equation",

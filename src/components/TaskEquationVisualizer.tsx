@@ -45,10 +45,10 @@ export default function TaskEquationVisualizer() {
 
   const sweepColor = useMemo(() => {
     return sweep === "K"
-      ? "var(--color-yellow-600)"
+      ? "var(--slider-knowledge)"
       : sweep === "C"
-        ? "var(--color-red-600)"
-        : "var(--color-green-600)";
+        ? "var(--slider-context)"
+        : "var(--slider-tools)";
   }, [sweep]);
 
   const xAxisLabel = useMemo(() => {
@@ -131,28 +131,19 @@ export default function TaskEquationVisualizer() {
     return { pct, label: `${pct}%` };
   }, [p]);
 
-  const probabilityHue = useMemo(
-    () => Math.max(0, Math.min(120, p * 120)),
-    [p],
-  );
-  const barFillStyle = useMemo(() => {
-    return {
-      width: `${gauge.pct}%`,
-      backgroundColor: `hsl(${probabilityHue}, 90%, 40%)`,
-    } as const;
-  }, [gauge.pct, probabilityHue]);
-
   const sweepData = useMemo(() => {
     const points: { x: number; p: number; isCurrent?: boolean }[] = [];
     const currentValue = sweep === "K" ? K : sweep === "C" ? C : T;
-    for (let i = 0; i <= 20; i++) {
-      const x = i / 20;
+    // Same 0.01 step as the sliders, so the marker always sits on a point
+    const currentIndex = Math.round(currentValue * 100);
+    for (let i = 0; i <= 100; i++) {
+      const x = i / 100;
       const k = sweep === "K" ? x : K;
       const c = sweep === "C" ? x : C;
       const t = sweep === "T" ? x : T;
       const value =
         pow(clamp01(k), a) * pow(clamp01(c), b) * pow(clamp01(t), g);
-      const isCurrent = Math.abs(x - currentValue) < 0.03;
+      const isCurrent = i === currentIndex;
       points.push({ x, p: value, isCurrent });
     }
     return points;
@@ -218,7 +209,7 @@ export default function TaskEquationVisualizer() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-8">
+    <div className="mx-auto w-full max-w-4xl space-y-8 px-6 py-3">
       {/* Presets */}
       <section className="space-y-4">
         <h3 className="text-ink-900 font-semibold dark:text-neutral-50">
@@ -238,7 +229,7 @@ export default function TaskEquationVisualizer() {
             onClick={applyPresetDataAnalysis}
             className={`rounded-lg border px-3 py-2 text-xs transition-colors duration-300 ease-in-out ${
               activePreset === "dataAnalysis"
-                ? "border-cyan-600 bg-cyan-600 text-white dark:border-cyan-500 dark:bg-cyan-500 dark:text-ink-50"
+                ? "border-ink-900 bg-ink-900 text-ink-50 dark:border-ink-100 dark:bg-ink-100 dark:text-ink-950"
                 : "border-black/15 hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
             }`}
           >
@@ -248,7 +239,7 @@ export default function TaskEquationVisualizer() {
             onClick={applyPresetCustomerService}
             className={`rounded-lg border px-3 py-2 text-xs transition-colors duration-300 ease-in-out ${
               activePreset === "customerService"
-                ? "border-cyan-600 bg-cyan-600 text-white dark:border-cyan-500 dark:bg-cyan-500 dark:text-ink-50"
+                ? "border-ink-900 bg-ink-900 text-ink-50 dark:border-ink-100 dark:bg-ink-100 dark:text-ink-950"
                 : "border-black/15 hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
             }`}
           >
@@ -258,7 +249,7 @@ export default function TaskEquationVisualizer() {
             onClick={applyPresetResearch}
             className={`rounded-lg border px-3 py-2 text-xs transition-colors duration-300 ease-in-out ${
               activePreset === "research"
-                ? "border-cyan-600 bg-cyan-600 text-white dark:border-cyan-500 dark:bg-cyan-500 dark:text-ink-50"
+                ? "border-ink-900 bg-ink-900 text-ink-50 dark:border-ink-100 dark:bg-ink-100 dark:text-ink-950"
                 : "border-black/15 hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
             }`}
           >
@@ -268,7 +259,7 @@ export default function TaskEquationVisualizer() {
             onClick={applyPresetAIPrompting}
             className={`rounded-lg border px-3 py-2 text-xs transition-colors duration-300 ease-in-out ${
               activePreset === "aiPrompting"
-                ? "border-cyan-600 bg-cyan-600 text-white dark:border-cyan-500 dark:bg-cyan-500 dark:text-ink-50"
+                ? "border-ink-900 bg-ink-900 text-ink-50 dark:border-ink-100 dark:bg-ink-100 dark:text-ink-950"
                 : "border-black/15 hover:bg-black/5 hover:text-black focus-visible:bg-black/5 focus-visible:text-black dark:border-white/20 dark:hover:bg-white/5 dark:hover:text-white dark:focus-visible:bg-white/5 dark:focus-visible:text-white"
             }`}
           >
@@ -415,8 +406,8 @@ export default function TaskEquationVisualizer() {
               aria-hidden="true"
             >
               <div
-                className="h-full rounded-full transition-all duration-300"
-                style={barFillStyle}
+                className="bg-ink-900 dark:bg-ink-100 h-full rounded-full transition-all duration-300"
+                style={{ width: `${gauge.pct}%` }}
               />
             </div>
             <div className="flex items-center justify-between text-sm">
@@ -457,18 +448,11 @@ export default function TaskEquationVisualizer() {
                   } ${idx < 2 ? "border-r border-black/15 dark:border-white/20" : ""}`}
                   style={
                     sweep === f
-                      ? {
-                          backgroundColor:
-                            f === "K"
-                              ? "var(--color-yellow-600)"
-                              : f === "C"
-                                ? "var(--color-red-600)"
-                                : "var(--color-green-600)",
-                        }
+                      ? { backgroundColor: sweepColor }
                       : {}
                   }
                   aria-pressed={sweep === f}
-                  aria-label={`${t("equation.factor.analyze")} ${f === "K" ? t("equation.factor.knowledge") : f === "C" ? t("equation.factor.context") : t("equation.factor.tools")} factor`}
+                  aria-label={`${t("equation.factor.analyze")} ${f === "K" ? t("equation.factor.knowledge") : f === "C" ? t("equation.factor.context") : t("equation.factor.tools")}`}
                   title={`${t("equation.factor.analyze")} ${f === "K" ? t("equation.factor.knowledge") : f === "C" ? t("equation.factor.context") : t("equation.factor.tools")} ${t("equation.factor.sensitivity")}`}
                 >
                   {f}
@@ -486,6 +470,7 @@ export default function TaskEquationVisualizer() {
                 dataKey="x"
                 type="number"
                 domain={[0, 1]}
+                ticks={[0, 0.2, 0.4, 0.6, 0.8, 1]}
                 tickFormatter={(v) => v.toFixed(1)}
                 label={{
                   value: xAxisLabel,
@@ -521,15 +506,13 @@ export default function TaskEquationVisualizer() {
                     formatter={(value) => {
                       const numValue = Number(value);
                       if (isNaN(numValue)) {
-                        return [t("equation.tooltip.invalidData"), "Success Probability"];
+                        return t("equation.tooltip.invalidData");
                       }
-                      return [
-                        `${Math.round(numValue * 100)}%`,
-                        "Success Probability",
-                      ];
+                      return `${t("equation.chart.yaxis")}: ${Math.round(numValue * 100)}%`;
                     }}
-                    labelFormatter={(label) => {
-                      const numLabel = Number(label);
+                    labelFormatter={(_, payload) => {
+                      // The first argument is the series label, not the x value
+                      const numLabel = Number(payload[0]?.payload?.x);
                       if (isNaN(numLabel)) {
                         return `${sweep}=${t("equation.tooltip.invalid")}`;
                       }

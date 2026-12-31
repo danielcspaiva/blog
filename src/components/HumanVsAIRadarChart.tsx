@@ -42,7 +42,9 @@ export default function HumanVsAIRadarChart() {
             <PolarGrid className="stroke-gray-300" />
             <PolarAngleAxis
               dataKey="dimension"
-              className="fill-ink-50 dark:fill-ink-900 text-sm"
+              // No fill-* class here: it would fill the axis polygon, which
+              // Recharts 3 draws above the radars, hiding the data.
+              className="text-sm"
               tick={{ fontSize: 12, fill: "currentColor" }}
             />
             <PolarRadiusAxis

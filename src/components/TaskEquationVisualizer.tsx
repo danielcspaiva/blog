@@ -218,7 +218,7 @@ export default function TaskEquationVisualizer() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-4xl space-y-8">
+    <div className="mx-auto w-full max-w-4xl space-y-8 px-6 py-3">
       {/* Presets */}
       <section className="space-y-4">
         <h3 className="text-ink-900 font-semibold dark:text-neutral-50">
@@ -521,15 +521,13 @@ export default function TaskEquationVisualizer() {
                     formatter={(value) => {
                       const numValue = Number(value);
                       if (isNaN(numValue)) {
-                        return [t("equation.tooltip.invalidData"), "Success Probability"];
+                        return t("equation.tooltip.invalidData");
                       }
-                      return [
-                        `${Math.round(numValue * 100)}%`,
-                        "Success Probability",
-                      ];
+                      return `${t("equation.chart.yaxis")}: ${Math.round(numValue * 100)}%`;
                     }}
-                    labelFormatter={(label) => {
-                      const numLabel = Number(label);
+                    labelFormatter={(_, payload) => {
+                      // The first argument is the series label, not the x value
+                      const numLabel = Number(payload[0]?.payload?.x);
                       if (isNaN(numLabel)) {
                         return `${sweep}=${t("equation.tooltip.invalid")}`;
                       }
